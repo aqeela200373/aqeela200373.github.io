@@ -237,6 +237,11 @@
     .plan i{font-size:2.1rem;color:var(--teal);margin-bottom:12px}
     .plan h3{font-size:1.35rem;color:var(--navy);font-weight:900;margin-bottom:8px}
     .plan p{color:var(--muted);font-weight:600;line-height:1.75;margin-bottom:16px}
+    .plan-benefits{list-style:none;display:grid;gap:10px;margin:14px 0 18px;padding:0}
+    .plan-benefits li{display:flex;align-items:flex-start;gap:10px;color:var(--navy);font-weight:800;line-height:1.55;background:#f7fafb;border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+    .plan-benefits i{font-size:.95rem;color:var(--success);margin:4px 0 0;flex:0 0 auto}
+    body.en .plan-benefits li{direction:ltr}
+
 
     .checkout-container{max-width:1120px;margin:0 auto;padding:0 5%;display:grid;grid-template-columns:1.35fr .9fr;gap:26px;align-items:start}
     .panel{background:#fff;border:1px solid var(--line);border-radius:32px;padding:28px;box-shadow:var(--soft-shadow)}
@@ -261,11 +266,7 @@
     .star-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
     .star-btn{border:0;background:#eef3f6;color:#b8c1c9;width:42px;height:42px;border-radius:14px;cursor:pointer;font-size:1.2rem}
     .star-btn.active{background:#fff4d9;color:#f5b840;box-shadow:0 8px 18px rgba(245,184,64,.18)}
-    .tip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
-    .tip-btn{background:#eef3f6;border:1px solid transparent;color:var(--navy);padding:11px 14px;border-radius:14px;cursor:pointer;font-weight:900}
-    .tip-btn.active,.tip-btn:hover{background:var(--orange);color:#fff}
-
-    .cart-empty{color:var(--muted);font-weight:700;padding:18px;background:#f7fafb;border-radius:18px;text-align:center}
+.cart-empty{color:var(--muted);font-weight:700;padding:18px;background:#f7fafb;border-radius:18px;text-align:center}
     .cart-item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px dashed var(--line);font-weight:800}
     .cart-item span:last-child{color:var(--navy);font-weight:900}
     .loyalty-box{background:linear-gradient(135deg,var(--navy),#254d75);color:#fff;border-radius:22px;padding:18px;margin:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -458,7 +459,7 @@
     <section class="section">
       <div class="section-head">
         <h2 class="section-title" data-i18n="subsTitle">الاشتراكات الموفرة</h2>
-        <p class="section-subtitle" data-i18n="subsSub">اختر باقة شهرية أو سنوية للخدمات المتكررة.</p>
+        <p class="section-subtitle" data-i18n="subsSub">اختر باقة شهرية أو سنوية تجمع خدمات منزلية أكثر في خطة واحدة بدل الحجز المتكرر.</p>
       </div>
     </section>
     <div class="subs-grid">
@@ -466,7 +467,16 @@
         <span class="badge" data-i18n="monthlyBadge">مرن</span>
         <i class="fa-solid fa-calendar-check"></i>
         <h3 data-i18n="monthlyTitle">باقة شهرية</h3>
-        <p data-i18n="monthlyText">4 زيارات تنظيف + زيارة غسيل سيارة واحدة.</p>
+        <p data-i18n="monthlyText">باقة شهرية تجمع التنظيف، غسيل السيارة، السجاد، فحص المكيف، وخدمات منزلية مخفضة عند الطلب.</p>
+        <ul class="plan-benefits">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit1">4 زيارات تنظيف منازل مجدولة شهرياً.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit2">زيارة غسيل سيارة واحدة داخل الشهر.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit3">تنظيف سجاد أو موكيت صغير مرة واحدة شهرياً.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit4">فحص مكيف أساسي أو تنظيف فلتر مرة واحدة.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit5">تنسيق حديقة خفيف أو ترتيب مساحة خارجية مرة شهرياً.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit6">خصم 10% على الطبخ المنزلي، رعاية الأطفال، التمريض المنزلي، والصالون المنزلي.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="monthlyBenefit7">تغيير موعد مجاني مرة واحدة شهرياً مع متابعة جودة بعد كل زيارة.</span></li>
+        </ul>
         <span class="price">45.000 BHD</span>
         <button class="btn-pay" onclick="addToCartDirect('monthly', 45)" data-i18n="subscribeNow">اشترك الآن</button>
       </div>
@@ -474,7 +484,17 @@
         <span class="badge" data-i18n="yearlyBadge">الأكثر توفيراً</span>
         <i class="fa-solid fa-gem"></i>
         <h3 data-i18n="yearlyTitle">باقة سنوية</h3>
-        <p data-i18n="yearlyText">زيارات أسبوعية + صيانة مكيفات دورية ضمن الباقة.</p>
+        <p data-i18n="yearlyText">باقة سنوية شاملة لخدمات المنزل الأساسية طوال السنة مع أولوية حجز وخصومات أعلى على خدمات الرعاية والصيانة.</p>
+        <ul class="plan-benefits">
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit1">52 زيارة تنظيف منزلية مجدولة على مدار السنة.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit2">12 زيارة غسيل سيارة، زيارة واحدة كل شهر.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit3">4 زيارات غسيل سجاد أو موكيت عميق.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit4">4 زيارات صيانة مكيفات دورية ضمن الخطة.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit5">زيارتان مكافحة حشرات وقائية خلال السنة.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit6">زيارتان تنسيق حدائق أو تنظيف مساحات خارجية.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit7">خصم 15% على التمريض المنزلي، رعاية الأطفال، الطبخ المنزلي، والصالون المنزلي.</span></li>
+          <li><i class="fa-solid fa-check"></i><span data-i18n="yearlyBenefit8">مدير حساب لخدمة العملاء، أولوية في المواسم، وتجميد الاشتراك عند السفر حتى 14 يوم.</span></li>
+        </ul>
         <span class="price">480.000 BHD</span>
         <button class="btn-pay" onclick="addToCartDirect('yearly', 480)" data-i18n="subscribeNow">اشترك الآن</button>
       </div>
@@ -541,16 +561,6 @@
         </div>
 
         <div class="form-group">
-          <label data-i18n="tipLabel">إضافة بقشيش للموظف - اختياري</label>
-          <div class="tip-row">
-            <button class="tip-btn active" onclick="setTip(0, this)">0.000 BHD</button>
-            <button class="tip-btn" onclick="setTip(.500, this)">0.500 BHD</button>
-            <button class="tip-btn" onclick="setTip(1, this)">1.000 BHD</button>
-            <button class="tip-btn" onclick="setTip(2, this)">2.000 BHD</button>
-          </div>
-        </div>
-
-        <div class="form-group">
           <label data-i18n="staffRatingLabel">تقييم الموظف / جودة الخدمة</label>
           <div class="star-select" id="staffStars"></div>
         </div>
@@ -576,7 +586,6 @@
         </div>
         <div class="summary-box">
           <div class="summary-line"><span data-i18n="subtotalLabel">المجموع</span><span id="subtotal">0.000</span></div>
-          <div class="summary-line"><span data-i18n="tipSummary">البقشيش</span><span id="tipTotal">0.000</span></div>
           <div class="summary-line discount"><span data-i18n="discountLabel">الخصم</span><span id="discount">0.000</span></div>
           <div class="summary-line total"><span data-i18n="totalLabel">الإجمالي</span><span id="finalTotal">0.000</span></div>
         </div>
@@ -647,7 +656,6 @@
     let currentLang = 'ar';
     let currentCategory = 'all';
     let cart = [];
-    let tip = 0;
     let paymentMethod = 'BenefitPay';
     let staffRating = 5;
     let points = 150;
@@ -657,11 +665,11 @@
         topBar:'فريق موثوق، حجز واضح، ودعم سريع لخدمات المنزل في البحرين', tagline:'خدمات منزلية موثوقة . وقتك أسهل', navHome:'الرئيسية', navServices:'الخدمات', navSubs:'الاشتراكات', navCart:'السلة', bookNowTop:'احجز الآن',
         heroEyebrow:'خدمات منزلية حسب منطقتك', heroTitle:'حجز أسهل، منزل أرتب، <span>ووقت أكثر لك</span>', heroText:'اختر الخدمة، حدّد الوقت والمنطقة، واترك الباقي على فريق HomeEase. واجهة واضحة مع صور واقعية، أسعار بالساعة، وملاحظات خاصة قبل تأكيد الحجز.', exploreServices:'تصفح الخدمات', goCheckout:'إكمال الحجز', trustRating:'4.9 تقييم العملاء', trustTime:'حجز مرن بالساعة', trustSupport:'دعم ومتابعة', floatingTitle:'جاهزية الفريق اليوم', floatingText:'تتوفر مواعيد في المنامة، الرفاع، المحرق، سار، والبديع.',
         whyTitle:'ليش HomeEase؟', whySub:'الصفحة صارت أكثر واقعية: خطوات واضحة، صور خدمات فعلية، خيارات دفع محلية، ومكان للتفاصيل التي يحتاجها فريق الخدمة.', feature1Title:'موظفون موثوقون', feature1Text:'ملفات خدمة واضحة وتقييم بعد كل حجز.', feature2Title:'دفع مناسب', feature2Text:'Cash، Apple Pay، وBenefitPay في صفحة الدفع.', feature3Title:'ملاحظات الطلب', feature3Text:'أضف تفاصيل المكان أو طلبات خاصة قبل التأكيد.', feature4Title:'خدمة العملاء', feature4Text:'خانة لتسجيل ملاحظة أو حادثة تحتاج متابعة.',
-        stepsTitle:'طريقة الحجز', step1Title:'اختر الخدمة', step1Text:'من التنظيف والصيانة حتى غسيل السيارات والحدائق.', step2Title:'أضف التفاصيل', step2Text:'المنطقة، الوقت، الملاحظات، وأي تعليمات خاصة.', step3Title:'أكد الدفع', step3Text:'اختر طريقة الدفع المناسبة واستلم تأكيد الحجز.',
+        stepsTitle:'طريقة الحجز', step1Title:'اختر الخدمة', step1Text:'من التنظيف والتمريض والرعاية حتى الصيانة وغسيل السيارات والحدائق.', step2Title:'أضف التفاصيل', step2Text:'المنطقة، الوقت، الملاحظات، وأي تعليمات خاصة.', step3Title:'أكد الدفع', step3Text:'اختر طريقة الدفع المناسبة واستلم تأكيد الحجز.',
         reviewsTitle:'آراء العملاء', review1:'الحجز واضح والصور تعطي فكرة حقيقية عن الخدمة. أعجبتني خانة الملاحظات.', review1Name:'سارة م. — الرفاع', review2:'الدفع بBenefitPay كان مهم بالنسبة لي، والتأكيد سريع.', review2Name:'جاسم هـ. — المنامة', review3:'تقييم الموظف بعد الخدمة يساعد على تحسين الجودة.', review3Name:'مريم ع. — سار',
         servicesTitle:'خدماتنا بالساعة', servicesSub:'صور واقعية، وصف مختصر، وسعر واضح لكل خدمة.', searchPlaceholder:'ابحث عن خدمة...', catAll:'الكل', catHome:'المنزل', catCare:'الرعاية', catMaintenance:'الصيانة', bookService:'احجز الآن', hour:'ساعة', noServices:'لا توجد خدمات مطابقة للبحث.',
-        subsTitle:'الاشتراكات الموفرة', subsSub:'اختر باقة شهرية أو سنوية للخدمات المتكررة.', monthlyBadge:'مرن', monthlyTitle:'باقة شهرية', monthlyText:'4 زيارات تنظيف + زيارة غسيل سيارة واحدة.', yearlyBadge:'الأكثر توفيراً', yearlyTitle:'باقة سنوية', yearlyText:'زيارات أسبوعية + صيانة مكيفات دورية ضمن الباقة.', subscribeNow:'اشترك الآن',
-        checkoutTitle:'الدفع وتفاصيل الحجز', checkoutSub:'أضف الموقع، الملاحظات، طريقة الدفع، وتقييم الموظف أو ملاحظة خدمة العملاء.', bookingDetails:'تفاصيل الحجز', nameLabel:'الاسم', namePlaceholder:'اكتب اسمك', phoneLabel:'رقم الهاتف', areaLabel:'المنطقة', areaRiffa:'الرفاع', areaManama:'المنامة', areaSaar:'سار', areaMuharraq:'المحرق', areaBudaiya:'البديع', timeLabel:'وقت الزيارة', morning:'صباحاً 8:00 - 12:00', afternoon:'ظهراً 12:00 - 4:00', evening:'مساءً 4:00 - 8:00', addressLabel:'العنوان التفصيلي', addressPlaceholder:'مثال: رقم المنزل، الطريق، المجمع', notesLabel:'ملاحظات للموظف', notesPlaceholder:'مثال: توجد حيوانات أليفة، الرجاء إحضار أدوات تنظيف معينة، أو الاتصال قبل الوصول', paymentLabel:'طريقة الدفع', cash:'Cash', tipLabel:'إضافة بقشيش للموظف - اختياري', staffRatingLabel:'تقييم الموظف / جودة الخدمة', incidentLabel:'ملاحظة أو حادثة لخدمة العملاء', incidentPlaceholder:'اكتب أي مشكلة، تأخير، طلب متابعة، أو ملاحظة تريد من خدمة العملاء مراجعتها', confirmOrder:'تأكيد الحجز', summaryTitle:'ملخص الحجز', promoLabel:'كود الخصم', promoPlaceholder:'جرب HOME20', pointsLabel:'نقاطك', pointsText:'تمنحك خصم 1.500 د.ب عند توفر الشروط', subtotalLabel:'المجموع', tipSummary:'البقشيش', discountLabel:'الخصم', totalLabel:'الإجمالي', emptyCart:'اختر خدمة من صفحة الخدمات ليظهر ملخص الحجز هنا.', modalTitle:'تم استلام طلبك', modalButton:'العودة للرئيسية', orderOk:'تم استلام طلبك بنجاح. طريقة الدفع: ', selectFirst:'اختر خدمة أولاً من صفحة الخدمات.', selected:'تم اختيار', discountApplied:'تم تطبيق خصم HOME20',
+        subsTitle:'الاشتراكات الموفرة', subsSub:'اختر باقة شهرية أو سنوية تجمع خدمات منزلية أكثر في خطة واحدة بدل الحجز المتكرر.', monthlyBadge:'مرن', monthlyTitle:'باقة شهرية', monthlyText:'باقة شهرية تجمع التنظيف، غسيل السيارة، السجاد، فحص المكيف، وخدمات منزلية مخفضة عند الطلب.', yearlyBadge:'الأكثر توفيراً', yearlyTitle:'باقة سنوية', yearlyText:'باقة سنوية شاملة لخدمات المنزل الأساسية طوال السنة مع أولوية حجز وخصومات أعلى على خدمات الرعاية والصيانة.', monthlyBenefit1:'4 زيارات تنظيف منازل مجدولة شهرياً.', monthlyBenefit2:'زيارة غسيل سيارة واحدة داخل الشهر.', monthlyBenefit3:'تنظيف سجاد أو موكيت صغير مرة واحدة شهرياً.', monthlyBenefit4:'فحص مكيف أساسي أو تنظيف فلتر مرة واحدة.', monthlyBenefit5:'تنسيق حديقة خفيف أو ترتيب مساحة خارجية مرة شهرياً.', monthlyBenefit6:'خصم 10% على الطبخ المنزلي، رعاية الأطفال، التمريض المنزلي، والصالون المنزلي.', monthlyBenefit7:'تغيير موعد مجاني مرة واحدة شهرياً مع متابعة جودة بعد كل زيارة.', yearlyBenefit1:'52 زيارة تنظيف منزلية مجدولة على مدار السنة.', yearlyBenefit2:'12 زيارة غسيل سيارة، زيارة واحدة كل شهر.', yearlyBenefit3:'4 زيارات غسيل سجاد أو موكيت عميق.', yearlyBenefit4:'4 زيارات صيانة مكيفات دورية ضمن الخطة.', yearlyBenefit5:'زيارتان مكافحة حشرات وقائية خلال السنة.', yearlyBenefit6:'زيارتان تنسيق حدائق أو تنظيف مساحات خارجية.', yearlyBenefit7:'خصم 15% على التمريض المنزلي، رعاية الأطفال، الطبخ المنزلي، والصالون المنزلي.', yearlyBenefit8:'مدير حساب لخدمة العملاء، أولوية في المواسم، وتجميد الاشتراك عند السفر حتى 14 يوم.', subscribeNow:'اشترك الآن',
+        checkoutTitle:'الدفع وتفاصيل الحجز', checkoutSub:'أضف الموقع، الملاحظات، طريقة الدفع، وتقييم الموظف أو ملاحظة خدمة العملاء.', bookingDetails:'تفاصيل الحجز', nameLabel:'الاسم', namePlaceholder:'اكتب اسمك', phoneLabel:'رقم الهاتف', areaLabel:'المنطقة', areaRiffa:'الرفاع', areaManama:'المنامة', areaSaar:'سار', areaMuharraq:'المحرق', areaBudaiya:'البديع', timeLabel:'وقت الزيارة', morning:'صباحاً 8:00 - 12:00', afternoon:'ظهراً 12:00 - 4:00', evening:'مساءً 4:00 - 8:00', addressLabel:'العنوان التفصيلي', addressPlaceholder:'مثال: رقم المنزل، الطريق، المجمع', notesLabel:'ملاحظات للموظف', notesPlaceholder:'مثال: توجد حيوانات أليفة، الرجاء إحضار أدوات تنظيف معينة، أو الاتصال قبل الوصول', paymentLabel:'طريقة الدفع', cash:'Cash', staffRatingLabel:'تقييم الموظف / جودة الخدمة', incidentLabel:'ملاحظة أو حادثة لخدمة العملاء', incidentPlaceholder:'اكتب أي مشكلة، تأخير، طلب متابعة، أو ملاحظة تريد من خدمة العملاء مراجعتها', confirmOrder:'تأكيد الحجز', summaryTitle:'ملخص الحجز', promoLabel:'كود الخصم', promoPlaceholder:'جرب HOME20', pointsLabel:'نقاطك', pointsText:'تمنحك خصم 1.500 د.ب عند توفر الشروط', subtotalLabel:'المجموع', discountLabel:'الخصم', totalLabel:'الإجمالي', emptyCart:'اختر خدمة من صفحة الخدمات ليظهر ملخص الحجز هنا.', modalTitle:'تم استلام طلبك', modalButton:'العودة للرئيسية', orderOk:'تم استلام طلبك بنجاح. طريقة الدفع: ', selectFirst:'اختر خدمة أولاً من صفحة الخدمات.', selected:'تم اختيار', discountApplied:'تم تطبيق خصم HOME20',
         footerTagline:'خدمات منزلية موثوقة . وقتك أسهل', footerNote:'للحجز أو الاستفسار، تواصل معنا عبر الأرقام أو حسابات التواصل الاجتماعي.', contactNumbersTitle:'أرقام التواصل', customerServiceLabel:'خدمة العملاء', emailLabel:'البريد الإلكتروني', socialTitle:'حسابات التواصل الاجتماعي', footerReady:'جاهزون لخدمتك في البحرين', footerHours:'الدعم متوفر يومياً من 8 صباحاً إلى 10 مساءً', monthlyName:'باقة شهرية', yearlyName:'باقة سنوية'
       },
       en: {
@@ -671,8 +679,8 @@
         stepsTitle:'How booking works', step1Title:'Choose a service', step1Text:'From cleaning and maintenance to car wash and garden care.', step2Title:'Add details', step2Text:'Area, time, notes, and any special instructions.', step3Title:'Confirm payment', step3Text:'Select your preferred payment method and receive confirmation.',
         reviewsTitle:'Customer reviews', review1:'The booking is clear and the photos give a realistic idea of the service. I liked the notes field.', review1Name:'Sara M. — Riffa', review2:'BenefitPay was important for me, and the confirmation was quick.', review2Name:'Jassim H. — Manama', review3:'Staff rating after the service helps improve quality.', review3Name:'Maryam A. — Saar',
         servicesTitle:'Hourly services', servicesSub:'Realistic images, short descriptions, and clear pricing for each service.', searchPlaceholder:'Search for a service...', catAll:'All', catHome:'Home', catCare:'Care', catMaintenance:'Maintenance', bookService:'Book now', hour:'hour', noServices:'No services match your search.',
-        subsTitle:'Saving plans', subsSub:'Choose a monthly or yearly plan for recurring services.', monthlyBadge:'Flexible', monthlyTitle:'Monthly plan', monthlyText:'4 cleaning visits + 1 car wash visit.', yearlyBadge:'Best value', yearlyTitle:'Yearly plan', yearlyText:'Weekly visits + scheduled AC maintenance included.', subscribeNow:'Subscribe now',
-        checkoutTitle:'Payment and booking details', checkoutSub:'Add location, notes, payment method, staff rating, or a customer support incident.', bookingDetails:'Booking details', nameLabel:'Name', namePlaceholder:'Enter your name', phoneLabel:'Phone number', areaLabel:'Area', areaRiffa:'Riffa', areaManama:'Manama', areaSaar:'Saar', areaMuharraq:'Muharraq', areaBudaiya:'Budaiya', timeLabel:'Visit time', morning:'Morning 8:00 - 12:00', afternoon:'Afternoon 12:00 - 4:00', evening:'Evening 4:00 - 8:00', addressLabel:'Detailed address', addressPlaceholder:'Example: house number, road, block', notesLabel:'Notes for the staff', notesPlaceholder:'Example: pets at home, bring specific cleaning tools, or call before arrival', paymentLabel:'Payment method', cash:'Cash', tipLabel:'Staff tip - optional', staffRatingLabel:'Staff / service quality rating', incidentLabel:'Customer support note or incident', incidentPlaceholder:'Write any issue, delay, follow-up request, or note you want customer support to review', confirmOrder:'Confirm booking', summaryTitle:'Booking summary', promoLabel:'Promo code', promoPlaceholder:'Try HOME20', pointsLabel:'Your points', pointsText:'Gives 1.500 BHD discount when eligible', subtotalLabel:'Subtotal', tipSummary:'Tip', discountLabel:'Discount', totalLabel:'Total', emptyCart:'Choose a service from the services page to show the booking summary here.', modalTitle:'Request received', modalButton:'Back to home', orderOk:'Your booking was received. Payment method: ', selectFirst:'Choose a service first from the services page.', selected:'Selected', discountApplied:'HOME20 discount applied',
+        subsTitle:'Saving plans', subsSub:'Choose a monthly or yearly plan that bundles more home services into one recurring package.', monthlyBadge:'Flexible', monthlyTitle:'Monthly plan', monthlyText:'A monthly bundle for cleaning, car wash, carpet care, AC filter checks, and discounted add-on home services.', yearlyBadge:'Best value', yearlyTitle:'Yearly plan', yearlyText:'A full-year home-care package with priority booking and stronger discounts on care and maintenance services.', monthlyBenefit1:'4 scheduled home cleaning visits per month.', monthlyBenefit2:'1 car wash visit during the month.', monthlyBenefit3:'1 small carpet or rug cleaning visit per month.', monthlyBenefit4:'1 basic AC check or filter cleaning visit.', monthlyBenefit5:'1 light garden care or outdoor area tidy-up visit per month.', monthlyBenefit6:'10% off home cooking, child care, home nursing, and home salon services.', monthlyBenefit7:'1 free reschedule per month with quality follow-up after every visit.', yearlyBenefit1:'52 scheduled home cleaning visits across the year.', yearlyBenefit2:'12 car wash visits, one every month.', yearlyBenefit3:'4 deep carpet or rug cleaning visits.', yearlyBenefit4:'4 scheduled AC maintenance visits included.', yearlyBenefit5:'2 preventive pest-control visits during the year.', yearlyBenefit6:'2 garden care or outdoor area cleaning visits.', yearlyBenefit7:'15% off home nursing, child care, home cooking, and home salon services.', yearlyBenefit8:'Account manager, seasonal priority booking, and travel freeze up to 14 days.', subscribeNow:'Subscribe now',
+        checkoutTitle:'Payment and booking details', checkoutSub:'Add location, notes, payment method, staff rating, or a customer support incident.', bookingDetails:'Booking details', nameLabel:'Name', namePlaceholder:'Enter your name', phoneLabel:'Phone number', areaLabel:'Area', areaRiffa:'Riffa', areaManama:'Manama', areaSaar:'Saar', areaMuharraq:'Muharraq', areaBudaiya:'Budaiya', timeLabel:'Visit time', morning:'Morning 8:00 - 12:00', afternoon:'Afternoon 12:00 - 4:00', evening:'Evening 4:00 - 8:00', addressLabel:'Detailed address', addressPlaceholder:'Example: house number, road, block', notesLabel:'Notes for the staff', notesPlaceholder:'Example: pets at home, bring specific cleaning tools, or call before arrival', paymentLabel:'Payment method', cash:'Cash', staffRatingLabel:'Staff / service quality rating', incidentLabel:'Customer support note or incident', incidentPlaceholder:'Write any issue, delay, follow-up request, or note you want customer support to review', confirmOrder:'Confirm booking', summaryTitle:'Booking summary', promoLabel:'Promo code', promoPlaceholder:'Try HOME20', pointsLabel:'Your points', pointsText:'Gives 1.500 BHD discount when eligible', subtotalLabel:'Subtotal', discountLabel:'Discount', totalLabel:'Total', emptyCart:'Choose a service from the services page to show the booking summary here.', modalTitle:'Request received', modalButton:'Back to home', orderOk:'Your booking was received. Payment method: ', selectFirst:'Choose a service first from the services page.', selected:'Selected', discountApplied:'HOME20 discount applied',
         footerTagline:'Trusted home services. More time for you', footerNote:'For booking or questions, contact us through the numbers or social media accounts below.', contactNumbersTitle:'Contact numbers', customerServiceLabel:'Customer service', emailLabel:'Email', socialTitle:'Social media accounts', footerReady:'Ready to serve you in Bahrain', footerHours:'Support is available daily from 8 AM to 10 PM', monthlyName:'Monthly plan', yearlyName:'Yearly plan'
       }
     };
@@ -685,6 +693,7 @@
       {id:'carwash', cat:'home', ar:'غسيل سيارات', en:'Car wash', p:3.000, rating:4.6, duration:'1', icon:'fa-car', color:'var(--navy)', img:'https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=80', arDesc:'غسيل خارجي سريع أو تنظيف داخلي حسب الملاحظات.', enDesc:'Quick exterior wash or interior cleaning based on your notes.'},
       {id:'garden', cat:'maintenance', ar:'تنسيق حدائق', en:'Garden care', p:7.000, rating:4.7, duration:'2-4', icon:'fa-seedling', color:'var(--teal-dark)', img:'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80', arDesc:'قص، ترتيب، ري، وتنظيف المساحات الخارجية.', enDesc:'Trimming, arranging, watering, and outdoor area cleanup.'},
       {id:'pest', cat:'maintenance', ar:'مكافحة حشرات', en:'Pest control', p:10.000, rating:4.8, duration:'1-2', icon:'fa-bug', color:'var(--orange)', img:'https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=900&q=80', arDesc:'معالجة أولية للمنازل مع تعليمات سلامة واضحة.', enDesc:'Initial home treatment with clear safety instructions.'},
+      {id:'nursing', cat:'care', ar:'تمريض منزلي', en:'Home nursing', p:8.000, rating:4.9, duration:'1-4', icon:'fa-user-nurse', color:'var(--success)', img:'https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=900&q=80', arDesc:'رعاية تمريضية منزلية أساسية، متابعة قياسات، وتنظيم الزيارة حسب احتياج العميل.', enDesc:'Basic at-home nursing care, vital checks, and visit coordination based on the client’s needs.'},
       {id:'salon', cat:'care', ar:'صالون منزلي', en:'Home salon', p:15.000, rating:4.9, duration:'1-3', icon:'fa-scissors', color:'var(--blue)', img:'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80', arDesc:'خدمات تجميل منزلية حسب الموعد والتفاصيل المطلوبة.', enDesc:'At-home beauty services based on appointment and requested details.'},
       {id:'carpet', cat:'home', ar:'غسيل سجاد', en:'Carpet cleaning', p:4.500, rating:4.7, duration:'1-2', icon:'fa-rug', color:'#d99b3d', img:'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=900&q=80', arDesc:'تنظيف سجاد وموكيت حسب الحجم والحالة.', enDesc:'Carpet and rug cleaning based on size and condition.'}
     ];
@@ -775,15 +784,7 @@
       document.querySelectorAll('.payment-card').forEach(card => card.classList.remove('active'));
       el.classList.add('active');
     }
-
-    function setTip(value, btn){
-      tip = value;
-      document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      updateCart();
-    }
-
-    function renderStars(){
+function renderStars(){
       const holder = document.getElementById('staffStars');
       if(!holder) return;
       holder.innerHTML = '';
@@ -814,9 +815,8 @@
         }).join('');
       }
 
-      const total = Math.max(0, subtotal + tip - discount);
+      const total = Math.max(0, subtotal - discount);
       document.getElementById('subtotal').innerText = `${subtotal.toFixed(3)} BHD`;
-      document.getElementById('tipTotal').innerText = `${tip.toFixed(3)} BHD`;
       document.getElementById('discount').innerText = `-${discount.toFixed(3)} BHD`;
       document.getElementById('finalTotal').innerText = `${total.toFixed(3)} BHD`;
     }
@@ -831,8 +831,6 @@
       document.getElementById('modalText').innerText = `${t('orderOk')}${paymentMethod}. ${serviceName} — ${staffRating}/5`;
       document.getElementById('successModal').style.display = 'flex';
       cart = [];
-      tip = 0;
-      document.querySelectorAll('.tip-btn').forEach((b,idx) => b.classList.toggle('active', idx === 0));
       updateCart();
     }
 
